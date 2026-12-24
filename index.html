@@ -410,7 +410,7 @@ var SPECIES = DATA.slice().sort(function(a,b){
   "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(function(ch){
     var b=document.createElement("button");b.type="button";b.textContent=ch;
     b.dataset.letter=ch;
-    if(!present[ch]){b.disabled=true;b.title="Không có chi bắt đầu bằng "+ch+" trong dữ liệu mẫu";}
+    if(!present[ch]){b.disabled=true;b.title="Không có chi bắt đầu bằng "+ch+" trong danh lục";}
     b.addEventListener("click",function(){
       state.letter = (state.letter===ch)?"":ch; render();});
     az.appendChild(b);
@@ -458,7 +458,18 @@ function cardHTML(sp,idx){
 
 function render(){
   var grid=document.getElementById("grid"), html="", count=0;
-  SPECIES.forEach(function(sp,idx){ if(matches(sp)){html+=cardHTML(sp,idx);count++;} });
+  var hits=[];SPECIES.forEach(function(sp,idx){ if(matches(sp)) hits.push([sp,idx]); });
+  if(state.q){var qn=norm(state.q).trim();
+    function score(sp){var tv=norm(sp.ten_viet),sc=norm(sp.sci);
+      if(tv===qn||sc.indexOf(qn)===0) return 0;
+      if(tv.indexOf(qn)>=0) return 1;
+      if(sc.indexOf(qn)>=0) return 2;
+      var w=qn.split(/\s+/);
+      if(w.every(function(x){return tv.indexOf(x)>=0;})) return 3;
+      if(w.every(function(x){return sc.indexOf(x)>=0;})) return 4;
+      return 5;}
+    hits.sort(function(a,b){return score(a[0])-score(b[0])||(hasImage(b[0])-hasImage(a[0]))||a[0].sci.localeCompare(b[0].sci,"vi");});}
+  hits.forEach(function(h){html+=cardHTML(h[0],h[1]);count++;});
   grid.innerHTML=html;
   document.getElementById("empty").hidden = count>0;
   grid.style.display = count>0 ? "" : "none";
