@@ -15,8 +15,8 @@ header.hero{background:linear-gradient(150deg,var(--forest-deep),var(--forest) 5
 color:#f2f7f0;padding:22px 16px 26px}.hero-inner{max-width:760px;margin:0 auto}
 .kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#bcd8bf}
 .hero h1{margin:0;font-size:clamp(26px,6vw,38px);line-height:1.15;font-weight:800}
-.hero .sci{margin:6px 0 0;font-style:italic;font-size:19px;color:#dcecdc}
-.hero .fam{margin:4px 0 0;color:#c4dcc6}
+.hero.sci{margin:6px 0 0;font-style:italic;font-size:19px;color:#dcecdc}
+.hero.fam{margin:4px 0 0;color:#c4dcc6}
 main{max-width:760px;margin:0 auto;padding:0 14px 40px}
 h1,.sci,.fam,.card p,.tax dd,.note,.credit,.badge{overflow-wrap:anywhere}
 .back{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;margin:8px 0 0;color:var(--forest2);font-weight:600;text-decoration:none}
@@ -42,7 +42,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 16px 34p
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;color:var(--forest2)}
 @media (max-width:380px){.tax{grid-template-columns:92px minmax(0,1fr);gap:6px 10px}.card{padding:16px}}
 </style>
-<style id="fix-anh-meo">.card .card-photo-wrap{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:10px}.card .card-photo{width:100%;height:100%;aspect-ratio:4/3;object-fit:contain!important;object-position:center;background:#e7f0e4}.card .card-photo.is-cover{object-fit:cover!important}.detail-photo img,img.hero-img{width:100%;height:auto;aspect-ratio:4/3;max-height:min(70vh,560px);object-fit:contain!important;object-position:center;background:#e7f0e4}.detail-photo img.is-cover,img.hero-img.hero-cover{object-fit:cover!important}img.hero-img.hero-contain{object-fit:contain!important}@media(max-width:640px){.card .card-photo-wrap,.card .card-photo,img.hero-img,.detail-photo img{aspect-ratio:4/3}}</style>
+<style id="fix-anh-meo">.card.card-photo-wrap{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:10px}.card.card-photo{width:100%;height:100%;aspect-ratio:4/3;object-fit:contain!important;object-position:center;background:#e7f0e4}.card.card-photo.is-cover{object-fit:cover!important}.detail-photo img,img.hero-img{width:100%;height:auto;aspect-ratio:4/3;max-height:min(70vh,560px);object-fit:contain!important;object-position:center;background:#e7f0e4}.detail-photo img.is-cover,img.hero-img.hero-cover{object-fit:cover!important}img.hero-img.hero-contain{object-fit:contain!important}@media(max-width:640px){.card.card-photo-wrap,.card.card-photo,img.hero-img,.detail-photo img{aspect-ratio:4/3}}</style>
 </head><body>
 <header class="hero"><div class="hero-inner">
 <p class="kicker">Vườn quốc gia Yok Đôn</p>
@@ -52,18 +52,18 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;
 </div></header>
 <main>
 <a class="back" href="../index.html">← Danh sách loài</a>
-<img class="hero-img hero-contain" src="../img/thumb/camellia-yokdonensis.jpg" srcset="../img/thumb/camellia-yokdonensis.jpg 122w, ../img/camellia-yokdonensis.jpg 372w" sizes="(max-width: 788px) calc(100vw - 28px), 732px" alt="Trà hoa đỏ Yok Đôn (Camellia yokdonensis Dung bis &amp; Hakoda)" width="372" height="732" decoding="async" fetchpriority="high">
+<img class="hero-img hero-contain" src="../img/thumb/camellia-yokdonensis.jpg" srcset="../img/thumb/camellia-yokdonensis.jpg 122w,../img/camellia-yokdonensis.jpg 372w" sizes="(max-width: 788px) calc(100vw - 28px), 732px" alt="Trà hoa đỏ Yok Đôn (Camellia yokdonensis Dung bis &amp; Hakoda)" width="372" height="732" decoding="async" fetchpriority="high">
 <p class="credit">Ảnh: Hoai Huong Dinh-Thi, Duy H. Truong · CC BY 4.0 · https://updatepublishing.com/journal/index.php/jp/article/view/9757</p>
 <div class="badges"><span class="badge">IUCN NE</span></div>
 <div class="card"><h2>Dạng sống</h2><p>Cây gỗ nhỏ</p></div>
 <div class="card"><h2>Mô tả đặc điểm</h2><p>Cây gỗ nhỏ cao 3–5 m; cành non màu nâu xám và có lông, cành già xám nâu, nhẵn. Lá thuôn dài 15–20 cm, rộng 5,5–6 cm, chất da khá dày, mặt trên xanh sẫm bóng, mặt dưới xanh nhạt, mép khía răng cưa nhỏ, gân bên 7–8 cặp và cuống lá dài 8–10 mm có lông. Hoa gần như không cuống, mọc ở đầu cành, đường kính 3–4,3 cm, gồm 7–10 cánh màu hồng cam; nhị khoảng 170, chỉ nhị dài khoảng 20 mm, vòi nhụy ba, dài 10–13 mm. Trong bản mô tả bổ sung điều kiện công bố hợp lệ, quả nang và hạt vẫn được ghi là chưa biết.</p></div>
-<div class="card"><h2>Phân bố</h2><p>Loài đặc hữu Việt Nam, được mô tả từ Vườn quốc gia Yok Đôn, tỉnh Đắk Lắk (mẫu chuẩn thu tại Yok Đôn). Theo các nguồn đã biết, phân bố ghi nhận đến nay chỉ ở tỉnh Đắk Lắk, chưa có ghi nhận tự nhiên ngoài Việt Nam.</p></div>
+<div class="card"><h2>Phân bố</h2><p>Loài đặc hữu Việt Nam, được mô tả từ Vườn quốc gia Yok Đôn, tỉnh Đắk Lắk (mẫu chuẩn thu tại Yok Đôn). Phân bố ghi nhận đến nay chỉ ở tỉnh Đắk Lắk; chưa có ghi nhận tự nhiên ngoài Việt Nam.</p></div>
 <div class="card"><h2>Phân loại</h2><dl class="tax"><dt>Ngành</dt><dd>Ngành Hạt kín</dd><dt>Lớp</dt><dd>Lớp Mộc lan</dd><dt>Bộ</dt><dd>Đổ quyên</dd><dt>Họ</dt><dd>Họ Chè · Theaceae</dd></dl></div>
 <div class="card"><h2>Tình trạng bảo tồn</h2><p>Thông tư 66/2026/TT-BNNMT: Không thuộc Phụ lục I.</p><p>IUCN: NE.</p></div>
 <div class="card"><h2>Nguồn tra cứu</h2><p class="src"><a href="https://camellia.iflora.cn/Files/PDF/20250228/d35e9d01ae5f48d095887e9ecab31c45.pdf" rel="noopener">camellia.iflora.cn ↗</a></p><p class="src"><a href="https://www.researchtrend.net/jnbr/pdf/Camellia hagiangensis a new species of red a5.pdf" rel="noopener">www.researchtrend.net ↗</a></p><p class="src"><a href="https://www.gbif.org/species/3590540" rel="noopener">www.gbif.org ↗</a></p><p class="src"><a href="https://data.tcdherbarium.org/TCD0134126" rel="noopener">data.tcdherbarium.org ↗</a></p><p class="src"><a href="https://updatepublishing.com/journal/index.php/jp/article/download/9757/6685" rel="noopener">updatepublishing.com ↗</a></p><p class="src"><a href="https://thuvienso.com.vn/upload/library/589717/preview/khao-sat-ma-vach-adn-va-dac-diem-thuc-vat-cua-tra-yok-don-camellia-yokdonensis-dung-hakoda-ho-tra-theaceae-589717.pdf" rel="noopener">thuvienso.com.vn ↗</a></p><p class="src"><a href="https://www.vamvo.com/DakLak/tabid/1837/ArticleId/2350/vuon-quoc-gia-yok-don-rung-hong-tra.aspx" rel="noopener">www.vamvo.com ↗</a></p><p class="src"><a href="https://acsi-journal.eu/index.php/ACSi/article/download/9305/10305" rel="noopener">acsi-journal.eu ↗</a></p></div>
 <div class="card"><h2>Bổ sung ảnh / góp ý loài này</h2><p>Bạn có ảnh hoặc thông tin về loài này? Gửi về Phòng Khoa học và Hợp tác quốc tế.</p><p><a class="btn-tally" href="https://tally.so/r/q5PNN7?loai_slug=camellia-yokdonensis&amp;ten_loai=Tr%C3%A0%20hoa%20%C4%91%E1%BB%8F%20Yok%20%C4%90%C3%B4n%20%28Camellia%20yokdonensis%20Dung%20bis%20%26%20Hakoda%29&amp;trang_loai=https%3A%2F%2Fvuongquocls.github.io%2Fyokdon-loai%2Floai%2Fcamellia-yokdonensis.html" target="_blank" rel="noopener">Bổ sung ảnh / góp ý loài này</a></p></div>
 </main>
-<footer>Nguồn dữ liệu loài: Kỹ sư Mai Văn Hoà, Phòng Khoa học và Hợp tác quốc tế.<br>
+<footer>
 Phòng Khoa học và Hợp tác quốc tế<br>Vườn quốc gia Yok Đôn<br>
 Điện thoại: <a href="tel:+84978091899">0978.091.899</a> · Email: <a href="mailto:vuongquocls@gmail.com">vuongquocls@gmail.com</a> · Website: <a href="https://yokdonnationalpark.vn/" rel="noopener">yokdonnationalpark.vn</a><br>© Vườn quốc gia Yok Đôn. Mọi quyền được bảo lưu.</footer>
 </body></html>
