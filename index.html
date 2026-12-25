@@ -380,16 +380,26 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function norm(s){return String(s||"").toLowerCase().replace(/đ/g,"d").replace(/Đ/g,"d")
   .normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+function normSearch(s){return norm(s).replace(/[^a-z0-9]+/g," ").trim();}
+function taxonKey(s){var w=normSearch(s).split(" ").filter(Boolean);if(w.length<2)return w.join(" ");
+  var key=w.slice(0,2);for(var i=2;i<w.length-1;i++){if(["var","subsp","ssp","f","forma"].indexOf(w[i])>=0){key.push(w[i],w[i+1]);break;}}
+  return key.join(" ");}
+function acceptedName(sp){var a=String(sp.ten_chap_nhan||"").trim();
+  return (a && taxonKey(a)!==taxonKey(sp.sci)) ? a : "";}
 function genusOf(sp){return (sp.sci||"").trim().split(/\s+/)[0]||"";}
 function codeOf(text){var m=String(text||"").trim().match(/^(CR|EN|VU|NT|LC|DD|NE)\b/);return m?m[1]:"";}
 function lifeGroup(sp){
   var d=norm(sp.dang_song);
+  if(norm(sp.ho)==="phong lan"){
+    if(d.indexOf("dia lan")>=0||d.indexOf("lan dat")>=0||d.indexOf("thach lan")>=0) return "Địa lan";
+    return "Phong lan / phụ sinh";
+  }
   if(!d) return "Chưa rõ";
   if(d.indexOf("duong xi")>=0) return "Dương xỉ";
-  if(d.indexOf("dia lan")>=0) return "Địa lan";
-  if(d.indexOf("phong lan")>=0||d.indexOf("phu sinh")>=0) return "Phong lan / phụ sinh";
-  if(d.indexOf("leo")>=0||d.indexOf("bui")>=0||d.indexOf("bat moi")>=0) return "Cây bụi / dây leo";
+  if(d.indexOf("dia lan")>=0||d.indexOf("lan dat")>=0) return "Địa lan";
   if(d.indexOf("cay go")>=0) return "Cây gỗ";
+  if(d.indexOf("leo")>=0||d.indexOf("bui")>=0||d.indexOf("bat moi")>=0||d.indexOf("phu sinh")>=0) return "Cây bụi / dây leo";
+  if(d.indexOf("phong lan")>=0) return "Phong lan / phụ sinh";
   return "Khác";
 }
 function isUnidentified(sp){return /\bsp\.\s*$/.test((sp.sci||"").trim());}
@@ -642,9 +652,8 @@ function matches(sp){
   }
   if(state.iucn){ if(state.iucn==="none"){ if(iu) return false; } else if(state.iucn==="CR-EN"){ if(iu!=="CR"&&iu!=="EN") return false; } else if(iu!==state.iucn) return false; }
   if(state.q){
-    var hay=norm([sp.ten_viet,sp.ho,sp.sci,sp.ten_chap_nhan,genusOf(sp),
-      " "].join(" "));
-    var words=norm(state.q).split(/\s+/).filter(Boolean);
+    var hay=" "+normSearch([sp.ten_viet,sp.ho,sp.sci,sp.ten_chap_nhan,genusOf(sp)].join(" "))+" ";
+    var words=normSearch(state.q).split(" ").filter(Boolean);
     for(var i=0;i<words.length;i++){ if(hay.indexOf(words[i])<0) return false; }
   }
   return true;
@@ -659,7 +668,8 @@ function cardHTML(sp,idx,pos){
   h+='<p class="top">'+(sp.ho?'<span class="badge b-family">Họ '+esc(sp.ho)+'</span>':'')+'<span class="badge b-genus">Chi '+esc(genusOf(sp))+'</span></p>';
   h+='<h3><button type="button" class="card-open" data-idx="'+idx+'">'+esc(sp.ten_viet||sp.sci)+'</button></h3>';
   h+='<p class="sci-line"><i>'+esc(sp.sci)+'</i></p>';
-  if(sp.ten_chap_nhan) h+='<p class="accepted">Tên được chấp nhận: <i>'+esc(sp.ten_chap_nhan)+'</i></p>';
+  var acc=acceptedName(sp);
+  if(acc) h+='<p class="accepted">Tên được chấp nhận: <i>'+esc(acc)+'</i></p>';
   if(sp.dang_song) h+='<p class="life">'+LEAF+'<span>'+esc(sp.dang_song)+'</span></p>';
   h+='<p class="badges">'+sdBadge(sp)+badge(codeOf(sp.iucn),"IUCN")+tt66Badges(sp)+'</p>';
   h+='<p class="more" aria-hidden="true">Xem chi tiết \u2192</p></article></li>';
@@ -672,15 +682,17 @@ function render(){
   if(sig!==lastFilterSig){lastFilterSig=sig;resetRenderBatch();}
   var grid=document.getElementById("grid"), html="", count=0;
   var hits=[];SPECIES.forEach(function(sp,idx){ if(matches(sp)) hits.push([sp,idx]); });
-  if(state.q){var qn=norm(state.q).trim();
-    function score(sp){var tv=norm(sp.ten_viet),sc=norm(sp.sci);
-      if(tv===qn||sc.indexOf(qn)===0) return 0;
-      if(tv.indexOf(qn)>=0) return 1;
-      if(sc.indexOf(qn)>=0) return 2;
-      var w=qn.split(/\s+/);
-      if(w.every(function(x){return tv.indexOf(x)>=0;})) return 3;
-      if(w.every(function(x){return sc.indexOf(x)>=0;})) return 4;
-      return 5;}
+  if(state.q){var qn=normSearch(state.q);
+    function score(sp){var tv=normSearch(sp.ten_viet),sc=normSearch(sp.sci),ac=normSearch(sp.ten_chap_nhan);
+      var sciKey=taxonKey(sp.sci),accKey=taxonKey(sp.ten_chap_nhan);
+      if(tv===qn||sciKey===qn||accKey===qn||sc===qn||ac===qn) return 0;
+      if(tv.indexOf(qn+" ")===0||sc.indexOf(qn+" ")===0||ac.indexOf(qn+" ")===0) return 1;
+      if(tv.indexOf(qn)>=0) return 2;
+      if(sc.indexOf(qn)>=0||ac.indexOf(qn)>=0) return 3;
+      var w=qn.split(" ");
+      if(w.every(function(x){return (" "+tv+" ").indexOf(x)>=0;})) return 4;
+      if(w.every(function(x){return (" "+sc+" "+ac+" ").indexOf(x)>=0;})) return 5;
+      return 6;}
     hits.sort(function(a,b){return score(a[0])-score(b[0])||(hasImage(b[0])-hasImage(a[0]))||a[0].sci.localeCompare(b[0].sci,"vi");});}
   count=hits.length;
   var shownCount=Math.min(state.shown,count);
@@ -726,14 +738,16 @@ function detailHTML(sp){
   var unid=isUnidentified(sp);
   var h='<h2 tabindex="-1" id="detail-title">'+esc(sp.ten_viet||sp.sci)+"</h2>";
   h+='<p class="detail-sci"><i>'+esc(sp.sci)+"</i></p>";
-  if(sp.ten_chap_nhan)
-    h+='<p class="detail-sub">Tên được chấp nhận hiện nay: <i>'+esc(sp.ten_chap_nhan)+"</i></p>";
+  var acc=acceptedName(sp);
+  if(acc)
+    h+='<p class="detail-sub">Tên được chấp nhận hiện nay: <i>'+esc(acc)+"</i></p>";
   var img=imageSrc(sp), cap=imageCaption(sp);
-  if(img)
+  if(img){
     var dims=imageDims(sp);
     h+='<figure class="detail-photo"><img src="'+esc(img)+'" alt="Hình ảnh '+
        esc(sp.ten_viet||sp.sci)+' ('+esc(sp.sci)+')"'+(dims?' width="'+dims.w+'" height="'+dims.h+'"':'')+' decoding="async" fetchpriority="high">'+
        (cap ? '<figcaption>'+creditHTML(cap)+'</figcaption>' : '')+'</figure>';
+  }
   if(sp.url_trang_loai)
     h+='<div class="real-link"><a class="btn" href="'+esc(sp.url_trang_loai)+'" target="_blank" rel="noopener">Mở trang loài ↗</a>'+
        '</div>';
