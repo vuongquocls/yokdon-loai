@@ -113,7 +113,7 @@ main{max-width:1180px;margin:0 auto;padding:0 14px 48px}
 .sort-note b{color:var(--forest)}
 
 /* ---- grid cards ---- */
-.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px;align-items:start}
 @media(min-width:520px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:920px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1180px){.grid{grid-template-columns:repeat(4,1fr)}}
@@ -123,7 +123,8 @@ main{max-width:1180px;margin:0 auto;padding:0 14px 48px}
 .card:hover{border-color:var(--forest2);box-shadow:0 6px 18px rgba(28,74,48,.13)}
 .card.unidentified{border:2px dashed var(--amber-line);background:#fffdf4}
 .card .card-photo-wrap{display:block;position:relative}
-.card .card-photo{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;object-position:center;border-radius:10px;background:#e7f0e4}
+.card .card-photo-wrap{flex:0 0 auto}
+.card .card-photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;border-radius:10px;background:#e7f0e4}
 .card .card-photo.is-cover{object-fit:cover}
 .card .card-photo-wrap.is-broken .card-photo{visibility:hidden}
 .card .card-photo-wrap.is-broken .photo-credit{display:none}
