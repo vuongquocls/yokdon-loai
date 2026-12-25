@@ -15,8 +15,8 @@ header.hero{background:linear-gradient(150deg,var(--forest-deep),var(--forest) 5
 color:#f2f7f0;padding:22px 16px 26px}.hero-inner{max-width:760px;margin:0 auto}
 .kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#bcd8bf}
 .hero h1{margin:0;font-size:clamp(26px,6vw,38px);line-height:1.15;font-weight:800}
-.hero .sci{margin:6px 0 0;font-style:italic;font-size:19px;color:#dcecdc}
-.hero .fam{margin:4px 0 0;color:#c4dcc6}
+.hero.sci{margin:6px 0 0;font-style:italic;font-size:19px;color:#dcecdc}
+.hero.fam{margin:4px 0 0;color:#c4dcc6}
 main{max-width:760px;margin:0 auto;padding:0 14px 40px}
 h1,.sci,.fam,.card p,.tax dd,.note,.credit,.badge{overflow-wrap:anywhere}
 .back{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;margin:8px 0 0;color:var(--forest2);font-weight:600;text-decoration:none}
@@ -42,7 +42,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 16px 34p
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;color:var(--forest2)}
 @media (max-width:380px){.tax{grid-template-columns:92px minmax(0,1fr);gap:6px 10px}.card{padding:16px}}
 </style>
-<style id="fix-anh-meo">.card .card-photo-wrap{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:10px}.card .card-photo{width:100%;height:100%;aspect-ratio:4/3;object-fit:contain!important;object-position:center;background:#e7f0e4}.card .card-photo.is-cover{object-fit:cover!important}.detail-photo img,img.hero-img{width:100%;height:auto;aspect-ratio:4/3;max-height:min(70vh,560px);object-fit:contain!important;object-position:center;background:#e7f0e4}.detail-photo img.is-cover,img.hero-img.hero-cover{object-fit:cover!important}img.hero-img.hero-contain{object-fit:contain!important}@media(max-width:640px){.card .card-photo-wrap,.card .card-photo,img.hero-img,.detail-photo img{aspect-ratio:4/3}}</style>
+<style id="fix-anh-meo">.card.card-photo-wrap{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:10px}.card.card-photo{width:100%;height:100%;aspect-ratio:4/3;object-fit:contain!important;object-position:center;background:#e7f0e4}.card.card-photo.is-cover{object-fit:cover!important}.detail-photo img,img.hero-img{width:100%;height:auto;aspect-ratio:4/3;max-height:min(70vh,560px);object-fit:contain!important;object-position:center;background:#e7f0e4}.detail-photo img.is-cover,img.hero-img.hero-cover{object-fit:cover!important}img.hero-img.hero-contain{object-fit:contain!important}@media(max-width:640px){.card.card-photo-wrap,.card.card-photo,img.hero-img,.detail-photo img{aspect-ratio:4/3}}</style>
 </head><body>
 <header class="hero"><div class="hero-inner">
 <p class="kicker">Vườn quốc gia Yok Đôn</p>
@@ -52,18 +52,18 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;
 </div></header>
 <main>
 <a class="back" href="../index.html">← Danh sách loài</a>
-<img class="hero-img hero-cover" src="../img/thumb/cyrtosperma-merkusii.jpg" srcset="../img/thumb/cyrtosperma-merkusii.jpg 240w, ../img/480/cyrtosperma-merkusii.jpg 480w, ../img/720/cyrtosperma-merkusii.jpg 720w, ../img/1080/cyrtosperma-merkusii.jpg 1080w, ../img/cyrtosperma-merkusii.jpg 1600w" sizes="(max-width: 788px) calc(100vw - 28px), 732px" alt="Môn nước (Cyrtosperma merkusii (Hassk.) Schott)" width="1600" height="1200" decoding="async" fetchpriority="high">
+<img class="hero-img hero-cover" src="../img/thumb/cyrtosperma-merkusii.jpg" srcset="../img/thumb/cyrtosperma-merkusii.jpg 240w,../img/480/cyrtosperma-merkusii.jpg 480w,../img/720/cyrtosperma-merkusii.jpg 720w,../img/1080/cyrtosperma-merkusii.jpg 1080w,../img/cyrtosperma-merkusii.jpg 1600w" sizes="(max-width: 788px) calc(100vw - 28px), 732px" alt="Môn nước (Cyrtosperma merkusii (Hassk.) Schott)" width="1600" height="1200" decoding="async" fetchpriority="high">
 <p class="credit">Ảnh: 呂一起(Lyu yi-chi) · CC BY 4.0 · https://www.gbif.org/occurrence/6413416940</p>
 <div class="badges"><span class="badge">IUCN NE</span></div>
 <div class="card"><h2>Dạng sống</h2><p>Cây thảo lâu năm, thủy sinh nổi, sống ở đầm lầy</p></div>
 <div class="card"><h2>Mô tả đặc điểm</h2><p>Cây ráy thủy sinh nổi có gai, cao tới khoảng 1 m theo NParks, thân ngầm dạng thân rễ hình cầu, lá hình mũi tên dài 30–51 cm với cuống lá có gai và gân lá có gai. Cụm hoa gồm bông mo dài 8–10 cm màu nâu hồng, mo dài 10–20 cm, mặt ngoài nâu tím bóng, mặt trong xanh nhạt hoặc kem. Loài sống ở rừng đầm lầy đất thấp, đầm lầy mở và ven suối, trồng rộng rãi làm cây lương thực lấy củ.</p></div>
-<div class="card"><h2>Phân bố</h2><p>Phân bố tự nhiên chủ yếu ở Malesia và châu Đại Dương: bán đảo Malaysia, Singapore, Sumatra, Borneo, Java, Philippines, New Guinea, quần đảo Solomon và nhiều đảo Thái Bình Dương, nơi loài được trồng làm cây lương thực ở đầm lầy. Chưa khẳng định được loài là bản địa Việt Nam từ các nguồn đã tra.</p></div>
+<div class="card"><h2>Phân bố</h2><p>Phân bố tự nhiên chủ yếu ở Malesia và châu Đại Dương: bán đảo Malaysia, Singapore, Sumatra, Borneo, Java, Philippines, New Guinea, quần đảo Solomon và nhiều đảo Thái Bình Dương, nơi loài được trồng làm cây lương thực ở đầm lầy. Chưa rõ loài có phải loài bản địa của Việt Nam hay không.</p></div>
 <div class="card"><h2>Phân loại</h2><dl class="tax"><dt>Ngành</dt><dd>Ngành Hạt kín</dd><dt>Lớp</dt><dd>Lớp Một lá mầm</dd><dt>Bộ</dt><dd>Trạch tả</dd><dt>Họ</dt><dd>Họ Ráy · Araceae</dd></dl></div>
 <div class="card"><h2>Tình trạng bảo tồn</h2><p>Thông tư 66/2026/TT-BNNMT: Không thuộc Phụ lục I.</p><p>IUCN: NE.</p></div>
 <div class="card"><h2>Nguồn tra cứu</h2><p class="src"><a href="https://www.nparks.gov.sg/florafaunaweb/flora/5/9/5909" rel="noopener">www.nparks.gov.sg ↗</a></p><p class="src"><a href="https://plantaedb.com/taxa/phylum/angiosperms/order/alismatales/family/araceae/genus/cyrtosperma/species/cyrtosperma-merkusii" rel="noopener">plantaedb.com ↗</a></p><p class="src"><a href="https://en.wikipedia.org/wiki/Cyrtosperma_merkusii" rel="noopener">en.wikipedia.org ↗</a></p><p class="src"><a href="https://grin-global.warwick.ac.uk/gringlobal/taxon/taxonomydetail?id=12943" rel="noopener">grin-global.warwick.ac.uk ↗</a></p><p class="src"><a href="https://www.gbif.org/species/2871919" rel="noopener">www.gbif.org ↗</a></p></div>
 <div class="card"><h2>Bổ sung ảnh / góp ý loài này</h2><p>Bạn có ảnh hoặc thông tin về loài này? Gửi về Phòng Khoa học và Hợp tác quốc tế.</p><p><a class="btn-tally" href="https://tally.so/r/q5PNN7?loai_slug=cyrtosperma-merkusii&amp;ten_loai=M%C3%B4n%20n%C6%B0%E1%BB%9Bc%20%28Cyrtosperma%20merkusii%20%28Hassk.%29%20Schott%29&amp;trang_loai=https%3A%2F%2Fvuongquocls.github.io%2Fyokdon-loai%2Floai%2Fcyrtosperma-merkusii.html" target="_blank" rel="noopener">Bổ sung ảnh / góp ý loài này</a></p></div>
 </main>
-<footer>Nguồn dữ liệu loài: Kỹ sư Mai Văn Hoà, Phòng Khoa học và Hợp tác quốc tế.<br>
+<footer>
 Phòng Khoa học và Hợp tác quốc tế<br>Vườn quốc gia Yok Đôn<br>
 Điện thoại: <a href="tel:+84978091899">0978.091.899</a> · Email: <a href="mailto:vuongquocls@gmail.com">vuongquocls@gmail.com</a> · Website: <a href="https://yokdonnationalpark.vn/" rel="noopener">yokdonnationalpark.vn</a><br>© Vườn quốc gia Yok Đôn. Mọi quyền được bảo lưu.</footer>
 </body></html>

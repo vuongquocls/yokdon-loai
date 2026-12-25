@@ -15,8 +15,8 @@ header.hero{background:linear-gradient(150deg,var(--forest-deep),var(--forest) 5
 color:#f2f7f0;padding:22px 16px 26px}.hero-inner{max-width:760px;margin:0 auto}
 .kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#bcd8bf}
 .hero h1{margin:0;font-size:clamp(26px,6vw,38px);line-height:1.15;font-weight:800}
-.hero .sci{margin:6px 0 0;font-style:italic;font-size:19px;color:#dcecdc}
-.hero .fam{margin:4px 0 0;color:#c4dcc6}
+.hero.sci{margin:6px 0 0;font-style:italic;font-size:19px;color:#dcecdc}
+.hero.fam{margin:4px 0 0;color:#c4dcc6}
 main{max-width:760px;margin:0 auto;padding:0 14px 40px}
 h1,.sci,.fam,.card p,.tax dd,.note,.credit,.badge{overflow-wrap:anywhere}
 .back{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;margin:8px 0 0;color:var(--forest2);font-weight:600;text-decoration:none}
@@ -42,7 +42,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 16px 34p
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;color:var(--forest2)}
 @media (max-width:380px){.tax{grid-template-columns:92px minmax(0,1fr);gap:6px 10px}.card{padding:16px}}
 </style>
-<style id="fix-anh-meo">.card .card-photo-wrap{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:10px}.card .card-photo{width:100%;height:100%;aspect-ratio:4/3;object-fit:contain!important;object-position:center;background:#e7f0e4}.card .card-photo.is-cover{object-fit:cover!important}.detail-photo img,img.hero-img{width:100%;height:auto;aspect-ratio:4/3;max-height:min(70vh,560px);object-fit:contain!important;object-position:center;background:#e7f0e4}.detail-photo img.is-cover,img.hero-img.hero-cover{object-fit:cover!important}img.hero-img.hero-contain{object-fit:contain!important}@media(max-width:640px){.card .card-photo-wrap,.card .card-photo,img.hero-img,.detail-photo img{aspect-ratio:4/3}}</style>
+<style id="fix-anh-meo">.card.card-photo-wrap{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:10px}.card.card-photo{width:100%;height:100%;aspect-ratio:4/3;object-fit:contain!important;object-position:center;background:#e7f0e4}.card.card-photo.is-cover{object-fit:cover!important}.detail-photo img,img.hero-img{width:100%;height:auto;aspect-ratio:4/3;max-height:min(70vh,560px);object-fit:contain!important;object-position:center;background:#e7f0e4}.detail-photo img.is-cover,img.hero-img.hero-cover{object-fit:cover!important}img.hero-img.hero-contain{object-fit:contain!important}@media(max-width:640px){.card.card-photo-wrap,.card.card-photo,img.hero-img,.detail-photo img{aspect-ratio:4/3}}</style>
 </head><body>
 <header class="hero"><div class="hero-inner">
 <p class="kicker">Vườn quốc gia Yok Đôn</p>
@@ -52,18 +52,18 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;
 </div></header>
 <main>
 <a class="back" href="../index.html">← Danh sách loài</a>
-<img class="hero-img hero-cover" src="../img/thumb/cyperus-zollingeri.jpg" srcset="../img/thumb/cyperus-zollingeri.jpg 240w, ../img/480/cyperus-zollingeri.jpg 480w, ../img/720/cyperus-zollingeri.jpg 720w, ../img/1080/cyperus-zollingeri.jpg 1080w, ../img/cyperus-zollingeri.jpg 1600w" sizes="(max-width: 788px) calc(100vw - 28px), 732px" alt="Cú thân mảnh (Cyperus zollingeri Steud.)" width="1600" height="1214" decoding="async" fetchpriority="high">
+<img class="hero-img hero-cover" src="../img/thumb/cyperus-zollingeri.jpg" srcset="../img/thumb/cyperus-zollingeri.jpg 240w,../img/480/cyperus-zollingeri.jpg 480w,../img/720/cyperus-zollingeri.jpg 720w,../img/1080/cyperus-zollingeri.jpg 1080w,../img/cyperus-zollingeri.jpg 1600w" sizes="(max-width: 788px) calc(100vw - 28px), 732px" alt="Cú thân mảnh (Cyperus zollingeri Steud.)" width="1600" height="1214" decoding="async" fetchpriority="high">
 <p class="credit">Ảnh: Wilderness Safaris Botswana - Conservation Team · CC BY 4.0 · https://www.gbif.org/occurrence/2597722168</p>
 <div class="badges"><span class="badge">IUCN LC</span></div>
 <div class="card"><h2>Dạng sống</h2><p>Thảo một năm mọc cụm</p></div>
 <div class="card"><h2>Mô tả đặc điểm</h2><p>Cỏ cói một năm mọc thành cụm thưa, thân mảnh cao tới khoảng 53 cm, tiết diện ba cạnh và bề mặt nhẵn, gốc có bẹ lá màu nâu xám đến tím. Phiến lá hình dải hẹp, dài 8–17 cm, rộng chỉ 1,6–4,3 mm, đầu nhọn và mép hơi ráp; lá bắc dưới cụm hoa dạng lá, dài 10–28 cm, xòe ra quanh trục. Cụm hoa dạng tán đơn giản với 5–9 nhánh chính dài 2–17 cm, mang các cụm bông nhỏ hình ngón tay gồm 1–7 bông chét thẳng, dài 12–53 mm, rộng 1,6–3 mm. Vảy hoa màu nâu nhạt, hình trứng dài 2,7–3,8 mm, sống giữa xanh; quả bế ba cạnh, hình trứng ngược, dài 1,5–1,9 mm, màu xám đến gần đen và gần như nhẵn.</p></div>
-<div class="card"><h2>Phân bố</h2><p>Loài phân bố rộng ở châu Phi nhiệt đới, châu Á nhiệt đới và miền bắc Australia; IUCN liệt kê bản địa tại Australia, Ấn Độ, Indonesia, Philippines, Đài Loan cùng nhiều nước châu Phi. Các nguồn đã tra không liệt kê Việt Nam trong vùng bản địa, nên chưa đủ căn cứ ghi loài là bản địa hay du nhập ở Việt Nam.</p></div>
+<div class="card"><h2>Phân bố</h2><p>Loài phân bố rộng ở châu Phi nhiệt đới, châu Á nhiệt đới và miền bắc Australia; IUCN liệt kê bản địa tại Australia, Ấn Độ, Indonesia, Philippines, Đài Loan cùng nhiều nước châu Phi. Việt Nam chưa nằm trong vùng bản địa được ghi nhận; chưa rõ loài là bản địa hay du nhập ở Việt Nam.</p></div>
 <div class="card"><h2>Phân loại</h2><dl class="tax"><dt>Ngành</dt><dd>Ngành Hạt kín</dd><dt>Lớp</dt><dd>Lớp Một lá mầm</dd><dt>Bộ</dt><dd>Lúa</dd><dt>Họ</dt><dd>Họ Cói · Cyperaceae</dd></dl></div>
 <div class="card"><h2>Tình trạng bảo tồn</h2><p>Thông tư 66/2026/TT-BNNMT: Không thuộc Phụ lục I.</p><p>IUCN: LC (đánh giá toàn cầu 21/12/2010, công bố 2011).</p></div>
 <div class="card"><h2>Nguồn tra cứu</h2><p class="src"><a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:306363-1/general-information" rel="noopener">powo.science.kew.org ↗</a></p><p class="src"><a href="https://www.iucnredlist.org/species/176998/7347276" rel="noopener">www.iucnredlist.org ↗</a></p><p class="src"><a href="https://www.gbif.org/species/2715199" rel="noopener">www.gbif.org ↗</a></p><p class="src"><a href="https://apps.lucidcentral.org/rainforest/text/entities/cyperus_zollingeri.htm" rel="noopener">apps.lucidcentral.org ↗</a></p></div>
 <div class="card"><h2>Bổ sung ảnh / góp ý loài này</h2><p>Bạn có ảnh hoặc thông tin về loài này? Gửi về Phòng Khoa học và Hợp tác quốc tế.</p><p><a class="btn-tally" href="https://tally.so/r/q5PNN7?loai_slug=cyperus-zollingeri&amp;ten_loai=C%C3%BA%20th%C3%A2n%20m%E1%BA%A3nh%20%28Cyperus%20zollingeri%20Steud.%29&amp;trang_loai=https%3A%2F%2Fvuongquocls.github.io%2Fyokdon-loai%2Floai%2Fcyperus-zollingeri.html" target="_blank" rel="noopener">Bổ sung ảnh / góp ý loài này</a></p></div>
 </main>
-<footer>Nguồn dữ liệu loài: Kỹ sư Mai Văn Hoà, Phòng Khoa học và Hợp tác quốc tế.<br>
+<footer>
 Phòng Khoa học và Hợp tác quốc tế<br>Vườn quốc gia Yok Đôn<br>
 Điện thoại: <a href="tel:+84978091899">0978.091.899</a> · Email: <a href="mailto:vuongquocls@gmail.com">vuongquocls@gmail.com</a> · Website: <a href="https://yokdonnationalpark.vn/" rel="noopener">yokdonnationalpark.vn</a><br>© Vườn quốc gia Yok Đôn. Mọi quyền được bảo lưu.</footer>
 </body></html>
