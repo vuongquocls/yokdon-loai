@@ -291,7 +291,7 @@ footer a,.back-btn{display:inline-flex;align-items:center;min-height:44px;paddin
   <div class="hero-inner">
     <p class="kicker">Vườn quốc gia Yok Đôn · Đắk Lắk</p>
     <h1>Thực vật Vườn quốc gia Yok Đôn</h1>
-    <p class="intro">1.156 bản ghi ghi nhận tại Vườn: 1.034 loài theo tên (965 loài có bằng chứng chắc hơn, trong đó 334 loài chắc nhất) và 117 bản ghi chưa xác định tới loài. Taxon dưới loài được tính vào loài mẹ; tên đồng danh được gộp về một loài.</p>
+    <p class="intro">1.156 bản ghi ghi nhận tại Vườn: 1.034 loài theo tên (964 loài có bằng chứng chắc hơn, trong đó 334 loài chắc nhất) và 117 bản ghi chưa xác định tới loài. Taxon dưới loài được tính vào loài mẹ; tên đồng danh được gộp về một loài.</p>
     <div class="hero-stats" id="hero-stats"></div>
   </div>
 </header>
@@ -662,7 +662,7 @@ var SPECIES = DATA.slice().sort(function(a,b){
   var tt66c=tt66Counts(), tt66n=tt66c.listed;
   syncTt66Options();
   document.getElementById("hero-stats").innerHTML =
-    '<button type="button" class="stat-btn" data-stat="all" aria-pressed="false" title="965 loài có bằng chứng chắc hơn, trong đó 334 loài chắc nhất; 117 bản ghi chưa xác định tới loài không tính vào số loài">'+speciesCount.toLocaleString("vi-VN")+' loài theo tên · '+unidCount+' chưa xác định tới loài</button>'+
+    '<button type="button" class="stat-btn" data-stat="all" aria-pressed="false" title="964 loài có bằng chứng chắc hơn, trong đó 334 loài chắc nhất; 117 bản ghi chưa xác định tới loài không tính vào số loài">'+speciesCount.toLocaleString("vi-VN")+' loài theo tên · '+unidCount+' chưa xác định tới loài</button>'+
     (withImage ? '<button type="button" class="stat-btn" data-stat="image" aria-pressed="false" title="Ảnh tiêu bản tạm '+specimenImage+' · Ảnh khác '+otherImage+' · Bản vẽ typus '+drawingImage+'">'+withImage+' bản ghi có ảnh ('+specimenImage+' ảnh tiêu bản tạm · '+otherImage+' ảnh khác'+(drawingImage?' · '+drawingImage+' bản vẽ typus':'')+')</button>' : "")+
     '<button type="button" class="stat-btn" data-stat="genus" aria-pressed="false" title="Chọn chi để lọc">'+Object.keys(genera).length+' chi · chọn lọc</button>'+
     '<button type="button" class="stat-btn" data-stat="family" aria-pressed="false" title="Chọn họ để lọc">'+Object.keys(families).length+' họ · chọn lọc</button>'+
