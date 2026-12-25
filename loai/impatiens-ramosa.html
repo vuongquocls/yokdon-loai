@@ -15,8 +15,8 @@ header.hero{background:linear-gradient(150deg,var(--forest-deep),var(--forest) 5
 color:#f2f7f0;padding:22px 16px 26px}.hero-inner{max-width:760px;margin:0 auto}
 .kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#bcd8bf}
 .hero h1{margin:0;font-size:clamp(26px,6vw,38px);line-height:1.15;font-weight:800}
-.hero .sci{margin:6px 0 0;font-style:italic;font-size:19px;color:#dcecdc}
-.hero .fam{margin:4px 0 0;color:#c4dcc6}
+.hero.sci{margin:6px 0 0;font-style:italic;font-size:19px;color:#dcecdc}
+.hero.fam{margin:4px 0 0;color:#c4dcc6}
 main{max-width:760px;margin:0 auto;padding:0 14px 40px}
 h1,.sci,.fam,.card p,.tax dd,.note,.credit,.badge{overflow-wrap:anywhere}
 .back{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;margin:8px 0 0;color:var(--forest2);font-weight:600;text-decoration:none}
@@ -42,7 +42,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 16px 34p
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;color:var(--forest2)}
 @media (max-width:380px){.tax{grid-template-columns:92px minmax(0,1fr);gap:6px 10px}.card{padding:16px}}
 </style>
-<style id="fix-anh-meo">.card .card-photo-wrap{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:10px}.card .card-photo{width:100%;height:100%;aspect-ratio:4/3;object-fit:contain!important;object-position:center;background:#e7f0e4}.card .card-photo.is-cover{object-fit:cover!important}.detail-photo img,img.hero-img{width:100%;height:auto;aspect-ratio:4/3;max-height:min(70vh,560px);object-fit:contain!important;object-position:center;background:#e7f0e4}.detail-photo img.is-cover,img.hero-img.hero-cover{object-fit:cover!important}img.hero-img.hero-contain{object-fit:contain!important}@media(max-width:640px){.card .card-photo-wrap,.card .card-photo,img.hero-img,.detail-photo img{aspect-ratio:4/3}}</style>
+<style id="fix-anh-meo">.card.card-photo-wrap{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:10px}.card.card-photo{width:100%;height:100%;aspect-ratio:4/3;object-fit:contain!important;object-position:center;background:#e7f0e4}.card.card-photo.is-cover{object-fit:cover!important}.detail-photo img,img.hero-img{width:100%;height:auto;aspect-ratio:4/3;max-height:min(70vh,560px);object-fit:contain!important;object-position:center;background:#e7f0e4}.detail-photo img.is-cover,img.hero-img.hero-cover{object-fit:cover!important}img.hero-img.hero-contain{object-fit:contain!important}@media(max-width:640px){.card.card-photo-wrap,.card.card-photo,img.hero-img,.detail-photo img{aspect-ratio:4/3}}</style>
 </head><body>
 <header class="hero"><div class="hero-inner">
 <p class="kicker">Vườn quốc gia Yok Đôn</p>
@@ -52,18 +52,18 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;
 </div></header>
 <main>
 <a class="back" href="../index.html">← Danh sách loài</a>
-<img class="hero-img hero-contain" src="../img/thumb/impatiens-ramosa.svg" srcset="../img/thumb/impatiens-ramosa.svg 240w, ../img/480/impatiens-ramosa.svg 480w, ../img/impatiens-ramosa.svg 753w" sizes="(max-width: 788px) calc(100vw - 28px), 732px" alt="Ảnh tiêu bản Móc tai nhiều nhánh (Impatiens ramosa Tardieu)" width="753" height="1200" decoding="async" fetchpriority="high">
+<img class="hero-img hero-contain" src="../img/thumb/impatiens-ramosa.svg" srcset="../img/thumb/impatiens-ramosa.svg 240w,../img/480/impatiens-ramosa.svg 480w,../img/impatiens-ramosa.svg 753w" sizes="(max-width: 788px) calc(100vw - 28px), 732px" alt="Ảnh tiêu bản Móc tai nhiều nhánh (Impatiens ramosa Tardieu)" width="753" height="1200" decoding="async" fetchpriority="high">
 <p class="credit">Ảnh tiêu bản — Impatiens ramosa Tardieu · Chưa có ảnh cây sống tại Yok Đôn · Nguồn: GBIF · Ghi công: Paris, Muséum national d&#x27;Histoire naturelle · CC BY 4.0 · https://www.gbif.org/occurrence/1212573709</p>
 <div class="badges"><span class="badge">IUCN NE</span></div>
 <div class="card"><h2>Dạng sống</h2><p>Cây thảo hằng năm, thân dài 20 cm, phân nhánh</p></div>
-<div class="card"><h2>Mô tả đặc điểm</h2><p>Loài được Tardieu công bố năm 1944 và được WFO/POWO ghi nhận là tên được chấp nhận trong chi Impatiens, họ Balsaminaceae. Nguồn phân bố tra được chỉ ghi nhận loài ở Việt Nam; mẫu syntype tại MNHN thu ở vùng Đà Lạt, độ cao khoảng 1.000 m, năm 1929. Chưa tìm được mô tả hình thái đáng tin cậy cho loài này trong các nguồn tra được nên không suy diễn từ các loài Impatiens khác.</p></div>
+<div class="card"><h2>Mô tả đặc điểm</h2><p>Cây thảo hằng năm thuộc chi Impatiens, họ Balsaminaceae, do Tardieu công bố năm 1944. Loài ghi nhận ở Việt Nam; mẫu syntype thu ở vùng Đà Lạt, độ cao khoảng 1.000 m, năm 1929.</p></div>
 <div class="card"><h2>Phân bố</h2><p>Bản địa Việt Nam (WCVP/WFO chỉ ghi nhận ở Việt Nam; mẫu syntype vùng Đà Lạt, khoảng 1.000 m).</p></div>
 <div class="card"><h2>Phân loại</h2><dl class="tax"><dt>Ngành</dt><dd>Ngành Hạt kín</dd><dt>Lớp</dt><dd>Lớp Mộc lan</dd><dt>Bộ</dt><dd>Đỗ quyên</dd><dt>Họ</dt><dd>Họ Bóng nước · Balsaminaceae</dd></dl></div>
 <div class="card"><h2>Tình trạng bảo tồn</h2><p>Thông tư 66/2026/TT-BNNMT: Không thuộc Phụ lục I.</p><p>IUCN: NE.</p></div>
 <div class="card"><h2>Nguồn tra cứu</h2><p class="src"><a href="https://wfoplantlist.org/plant-list/taxon/wfo-0000730925-2024-06" rel="noopener">wfoplantlist.org ↗</a></p><p class="src"><a href="https://www.ipni.org/n/urn:lsid:ipni.org:names:103911-1" rel="noopener">www.ipni.org ↗</a></p><p class="src"><a href="https://science.mnhn.fr/institution/mnhn/collection/p/item/p04543698?lang=en_US" rel="noopener">science.mnhn.fr ↗</a></p><p class="src"><a href="https://www.gbif.org/dataset/19491596-35ae-4a91-9a98-85cf505f1bd3" rel="noopener">www.gbif.org ↗</a></p><p class="src"><a href="https://stage.worldfloraonline.org/taxon/wfo-0000730925;jsessionid=889915D5194D024967E075E2B4C8ADE2" rel="noopener">stage.worldfloraonline.org ↗</a></p><p class="src"><a href="https://www.biodiversitylibrary.org/item/7376" rel="noopener">www.biodiversitylibrary.org ↗</a></p><p class="src"><a href="https://archive.org/download/biostor-208811/biostor-208811.pdf" rel="noopener">archive.org ↗</a></p><p class="src"><a href="https://biostor.org/reference/208811" rel="noopener">biostor.org ↗</a></p></div>
 <div class="card"><h2>Bổ sung ảnh / góp ý loài này</h2><p>Bạn có ảnh hoặc thông tin về loài này? Gửi về Phòng Khoa học và Hợp tác quốc tế.</p><p><a class="btn-tally" href="https://tally.so/r/q5PNN7?loai_slug=impatiens-ramosa&amp;ten_loai=M%C3%B3c%20tai%20nhi%E1%BB%81u%20nh%C3%A1nh%20%28Impatiens%20ramosa%20Tardieu%29&amp;trang_loai=https%3A%2F%2Fvuongquocls.github.io%2Fyokdon-loai%2Floai%2Fimpatiens-ramosa.html" target="_blank" rel="noopener">Bổ sung ảnh / góp ý loài này</a></p></div>
 </main>
-<footer>Nguồn dữ liệu loài: Kỹ sư Mai Văn Hoà, Phòng Khoa học và Hợp tác quốc tế.<br>
+<footer>
 Phòng Khoa học và Hợp tác quốc tế<br>Vườn quốc gia Yok Đôn<br>
 Điện thoại: <a href="tel:+84978091899">0978.091.899</a> · Email: <a href="mailto:vuongquocls@gmail.com">vuongquocls@gmail.com</a> · Website: <a href="https://yokdonnationalpark.vn/" rel="noopener">yokdonnationalpark.vn</a><br>© Vườn quốc gia Yok Đôn. Mọi quyền được bảo lưu.</footer>
 </body></html>

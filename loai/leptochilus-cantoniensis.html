@@ -15,8 +15,8 @@ header.hero{background:linear-gradient(150deg,var(--forest-deep),var(--forest) 5
 color:#f2f7f0;padding:22px 16px 26px}.hero-inner{max-width:760px;margin:0 auto}
 .kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#bcd8bf}
 .hero h1{margin:0;font-size:clamp(26px,6vw,38px);line-height:1.15;font-weight:800}
-.hero .sci{margin:6px 0 0;font-style:italic;font-size:19px;color:#dcecdc}
-.hero .fam{margin:4px 0 0;color:#c4dcc6}
+.hero.sci{margin:6px 0 0;font-style:italic;font-size:19px;color:#dcecdc}
+.hero.fam{margin:4px 0 0;color:#c4dcc6}
 main{max-width:760px;margin:0 auto;padding:0 14px 40px}
 h1,.sci,.fam,.card p,.tax dd,.note,.credit,.badge{overflow-wrap:anywhere}
 .back{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;margin:8px 0 0;color:var(--forest2);font-weight:600;text-decoration:none}
@@ -42,7 +42,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 16px 34p
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;color:var(--forest2)}
 @media (max-width:380px){.tax{grid-template-columns:92px minmax(0,1fr);gap:6px 10px}.card{padding:16px}}
 </style>
-<style id="fix-anh-meo">.card .card-photo-wrap{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:10px}.card .card-photo{width:100%;height:100%;aspect-ratio:4/3;object-fit:contain!important;object-position:center;background:#e7f0e4}.card .card-photo.is-cover{object-fit:cover!important}.detail-photo img,img.hero-img{width:100%;height:auto;aspect-ratio:4/3;max-height:min(70vh,560px);object-fit:contain!important;object-position:center;background:#e7f0e4}.detail-photo img.is-cover,img.hero-img.hero-cover{object-fit:cover!important}img.hero-img.hero-contain{object-fit:contain!important}@media(max-width:640px){.card .card-photo-wrap,.card .card-photo,img.hero-img,.detail-photo img{aspect-ratio:4/3}}</style>
+<style id="fix-anh-meo">.card.card-photo-wrap{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:10px}.card.card-photo{width:100%;height:100%;aspect-ratio:4/3;object-fit:contain!important;object-position:center;background:#e7f0e4}.card.card-photo.is-cover{object-fit:cover!important}.detail-photo img,img.hero-img{width:100%;height:auto;aspect-ratio:4/3;max-height:min(70vh,560px);object-fit:contain!important;object-position:center;background:#e7f0e4}.detail-photo img.is-cover,img.hero-img.hero-cover{object-fit:cover!important}img.hero-img.hero-contain{object-fit:contain!important}@media(max-width:640px){.card.card-photo-wrap,.card.card-photo,img.hero-img,.detail-photo img{aspect-ratio:4/3}}</style>
 </head><body>
 <header class="hero"><div class="hero-inner">
 <p class="kicker">Vườn quốc gia Yok Đôn</p>
@@ -52,18 +52,18 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;
 </div></header>
 <main>
 <a class="back" href="../index.html">← Danh sách loài</a>
-<img class="hero-img hero-contain" src="../img/thumb/leptochilus-cantoniensis.svg" srcset="../img/thumb/leptochilus-cantoniensis.svg 240w, ../img/480/leptochilus-cantoniensis.svg 480w, ../img/720/leptochilus-cantoniensis.svg 720w, ../img/leptochilus-cantoniensis.svg 901w" sizes="(max-width: 788px) calc(100vw - 28px), 732px" alt="Ảnh tiêu bản Dương xỉ lá tim (Leptochilus cantoniensis (Baker) Ching)" width="901" height="1200" decoding="async" fetchpriority="high">
+<img class="hero-img hero-contain" src="../img/thumb/leptochilus-cantoniensis.svg" srcset="../img/thumb/leptochilus-cantoniensis.svg 240w,../img/480/leptochilus-cantoniensis.svg 480w,../img/720/leptochilus-cantoniensis.svg 720w,../img/leptochilus-cantoniensis.svg 901w" sizes="(max-width: 788px) calc(100vw - 28px), 732px" alt="Ảnh tiêu bản Dương xỉ lá tim (Leptochilus cantoniensis (Baker) Ching)" width="901" height="1200" decoding="async" fetchpriority="high">
 <p class="credit">Ảnh tiêu bản Leptochilus cantoniensis (Baker) Ching · Nguồn: K · Ghi công: Royal Botanic Gardens, Kew · CC BY 4.0 · https://www.gbif.org/occurrence/1038285031</p>
 <div class="badges"><span class="badge">IUCN VU</span></div>
 <div class="card"><h2>Dạng sống</h2><p>Dương xỉ có thân rễ bò dài</p></div>
-<div class="card"><h2>Mô tả đặc điểm</h2><p>Loài dương xỉ thuộc họ Polypodiaceae; chi Leptochilus gồm các cây mọc trên đá, trên đất hoặc biểu sinh, đôi khi leo thấp, có thân rễ bò dài. Lá bất thụ hình trứng hoặc hình tam giác, dài 2–7 cm, rộng 1,5–4 cm, gốc hình tim và chóp tù, trong khi lá hữu thụ dạng dải với phiến gần như không phát triển. IUCN ghi nhận phân bố tự nhiên tại Trung Quốc (Quảng Đông, Hải Nam, Hồ Nam) và sinh cảnh rừng.</p></div>
+<div class="card"><h2>Mô tả đặc điểm</h2><p>Loài dương xỉ thuộc họ Polypodiaceae; chi Leptochilus gồm các cây mọc trên đá, trên đất hoặc biểu sinh, đôi khi leo thấp, có thân rễ bò dài. Lá bất thụ hình trứng hoặc hình tam giác, dài 2–7 cm, rộng 1,5–4 cm, gốc hình tim và chóp tù, trong khi lá hữu thụ dạng dải với phiến gần như không phát triển. </p></div>
 <div class="card"><h2>Phân bố</h2><p>Loài dương xỉ này được ghi nhận ở miền nam Trung Quốc và Đông Dương, gồm Campuchia, Lào và Việt Nam, với nghiên cứu năm 2025 nêu vùng phân bố chồng lấn ở miền trung Việt Nam. Việt Nam thuộc vùng bản địa theo các ghi nhận mẫu và nghiên cứu gần đây.</p></div>
 <div class="card"><h2>Phân loại</h2><dl class="tax"><dt>Họ</dt><dd>Họ Ráng nhiều chân</dd></dl></div>
 <div class="card"><h2>Tình trạng bảo tồn</h2><p>Thông tư 66/2026/TT-BNNMT: Không thuộc Phụ lục I.</p><p>IUCN: VU A2c (2004).</p></div>
 <div class="card"><h2>Nguồn tra cứu</h2><p class="src"><a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:17337380-1" rel="noopener">powo.science.kew.org ↗</a></p><p class="src"><a href="http://www.efloras.org/florataxon.aspx?flora_id=2&amp;taxon_id=118150" rel="noopener">www.efloras.org ↗</a></p><p class="src"><a href="https://www.iucnredlist.org/species/46619/11070884" rel="noopener">www.iucnredlist.org ↗</a></p><p class="src"><a href="https://pteridobase.org/taxon/9936/leptochilus-cantoniensis/" rel="noopener">pteridobase.org ↗</a></p><p class="src"><a href="https://www.gbif.org/species/5647016" rel="noopener">www.gbif.org ↗</a></p><p class="src"><a href="https://www.gbif.org/occurrence/5200618733" rel="noopener">www.gbif.org ↗</a></p><p class="src"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12022764/" rel="noopener">pmc.ncbi.nlm.nih.gov ↗</a></p><p class="src"><a href="https://www.tailieudaihoc.com/3doc/1394922.html" rel="noopener">www.tailieudaihoc.com ↗</a></p><p class="src"><a href="https://hdujs.edu.vn/index.php/khtn/article/download/1084/762/5220" rel="noopener">hdujs.edu.vn ↗</a></p></div>
 <div class="card"><h2>Bổ sung ảnh / góp ý loài này</h2><p>Bạn có ảnh hoặc thông tin về loài này? Gửi về Phòng Khoa học và Hợp tác quốc tế.</p><p><a class="btn-tally" href="https://tally.so/r/q5PNN7?loai_slug=leptochilus-cantoniensis&amp;ten_loai=D%C6%B0%C6%A1ng%20x%E1%BB%89%20l%C3%A1%20tim%20%28Leptochilus%20cantoniensis%20%28Baker%29%20Ching%29&amp;trang_loai=https%3A%2F%2Fvuongquocls.github.io%2Fyokdon-loai%2Floai%2Fleptochilus-cantoniensis.html" target="_blank" rel="noopener">Bổ sung ảnh / góp ý loài này</a></p></div>
 </main>
-<footer>Nguồn dữ liệu loài: Kỹ sư Mai Văn Hoà, Phòng Khoa học và Hợp tác quốc tế.<br>
+<footer>
 Phòng Khoa học và Hợp tác quốc tế<br>Vườn quốc gia Yok Đôn<br>
 Điện thoại: <a href="tel:+84978091899">0978.091.899</a> · Email: <a href="mailto:vuongquocls@gmail.com">vuongquocls@gmail.com</a> · Website: <a href="https://yokdonnationalpark.vn/" rel="noopener">yokdonnationalpark.vn</a><br>© Vườn quốc gia Yok Đôn. Mọi quyền được bảo lưu.</footer>
 </body></html>
