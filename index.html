@@ -279,11 +279,13 @@ footer a,.back-btn{display:inline-flex;align-items:center;min-height:44px;paddin
           <label for="f-sdvn">Sách Đỏ Việt Nam</label>
           <select id="f-sdvn">
             <option value="">Tất cả</option>
-            <option value="has">Có ghi Sách Đỏ VN</option>
+            <option value="threatened">CR/EN/VU — nhóm nguy cấp</option>
+            <option value="has">Mọi ghi nhận Sách Đỏ VN</option>
             <option value="CR">CR — Rất nguy cấp</option>
             <option value="EN">EN — Nguy cấp</option>
             <option value="VU">VU — Sẽ nguy cấp</option>
-            <option value="legacy">Hạng V 1996 / chưa xác định hạng</option>
+            <option value="NT">NT — Sắp bị đe dọa</option>
+            <option value="legacy">Hạng V 1996 / chưa xác định / không xếp hạng</option>
             <option value="none">Chưa có ghi Sách Đỏ VN</option>
           </select>
         </div>
@@ -410,6 +412,7 @@ function badge(code,label){
 function sdCode(sp){
   var t=String((sp&&sp.sd_vn)||"").trim();
   var m=t.match(/^(CR|EN|VU|NT|LC|DD|NE)\b/); if(m) return m[1];
+  if(/^Không xếp hạng/.test(t)) return "not-ranked";
   if(/^V\b/.test(t)) return "V";
   return t ? "unknown" : "";
 }
@@ -418,6 +421,7 @@ function sdBadge(sp){
   if(!c) return "";
   if(c==="V") return '<span class="badge b-vu"><span class="src">Sách Đỏ VN</span> V (1996)</span>';
   if(c==="unknown") return '<span class="badge b-ne"><span class="src">Sách Đỏ VN</span> chưa xác định hạng</span>';
+  if(c==="not-ranked") return '<span class="badge b-ne"><span class="src">Sách Đỏ VN</span> không xếp hạng nguy cấp</span>';
   return badge(c,"Sách Đỏ VN");
 }
 /* tt66-canonical-v2: DATA chỉ ghi chuỗi canonical (tt66_canonical.py);
@@ -515,7 +519,7 @@ function syncStatButtons(){
   var anyFilter=!!(state.q||state.genus||state.family||state.sdvn||state.iucn||
                    state.life||state.image||state.tt66||state.letter);
   var active={all:!anyFilter,image:state.image==="has",genus:!!state.genus,
-    family:!!state.family,sdvn:state.sdvn==="has",iucn:state.iucn==="CR-EN",
+    family:!!state.family,sdvn:state.sdvn==="threatened",iucn:state.iucn==="CR-EN",
     tt66:state.tt66==="listed"};
   document.querySelectorAll(".stat-btn").forEach(function(b){
     var on=!!active[b.dataset.stat];
@@ -561,13 +565,15 @@ var SPECIES = DATA.slice().sort(function(a,b){
 
 /* hero stats */
 (function(){
-  var genera={}, families={}, sdvn=0, crEn=0, withImage=0;
+  var genera={}, families={}, crEn=0, withImage=0;
+  var sdCounts={CR:0,EN:0,VU:0,NT:0,V:0,unknown:0,"not-ranked":0};
   SPECIES.forEach(function(sp){
     genera[genusOf(sp)]=1; if(sp.ho) families[sp.ho]=1;
-    if(String(sp.sd_vn||"").trim()) sdvn++;
+    var sc=sdCode(sp); if(sc&&sdCounts.hasOwnProperty(sc)) sdCounts[sc]++;
     if(hasImage(sp)) withImage++;
     var c=codeOf(sp.iucn); if(c==="CR"||c==="EN") crEn++;
   });
+  var sdvnThreatened=sdCounts.CR+sdCounts.EN+sdCounts.VU;
   var tt66c=tt66Counts(), tt66n=tt66c.listed;
   syncTt66Options();
   document.getElementById("hero-stats").innerHTML =
@@ -575,7 +581,7 @@ var SPECIES = DATA.slice().sort(function(a,b){
     (withImage ? '<button type="button" class="stat-btn" data-stat="image" aria-pressed="false">'+withImage+' loài có ảnh</button>' : "")+
     '<button type="button" class="stat-btn" data-stat="genus" aria-pressed="false" title="Chọn chi để lọc">'+Object.keys(genera).length+' chi · chọn lọc</button>'+
     '<button type="button" class="stat-btn" data-stat="family" aria-pressed="false" title="Chọn họ để lọc">'+Object.keys(families).length+' họ · chọn lọc</button>'+
-    '<button type="button" class="stat-btn" data-stat="sdvn" aria-pressed="false" title="Gồm hạng CR/EN/VU, hạng V 1996 và ghi nhận chưa xác định hạng">'+sdvn+' loài có ghi Sách Đỏ VN</button>'+
+    '<button type="button" class="stat-btn" data-stat="sdvn" aria-pressed="false" title="CR '+sdCounts.CR+' · EN '+sdCounts.EN+' · VU '+sdCounts.VU+'. Ngoài thẻ: NT '+sdCounts.NT+', hạng V 1996: '+sdCounts.V+', chưa xác định/không xếp hạng: '+(sdCounts.unknown+sdCounts["not-ranked"])+' — xem bộ lọc Sách Đỏ Việt Nam.">'+sdvnThreatened+' loài Sách Đỏ VN hạng CR/EN/VU</button>'+
     '<button type="button" class="stat-btn" data-stat="iucn" aria-pressed="false">'+crEn+' loài IUCN CR/EN</button>'+
     '<button type="button" class="stat-btn" data-stat="tt66" aria-pressed="false" title="Ưu tiên bảo vệ '+tt66c.priority+' · Nhóm IA '+tt66c.IA+' · Nhóm IIA '+tt66c.IIA+' · Không thuộc Phụ lục I '+tt66c["not-listed"]+' · Chưa xác định '+tt66c.unknown+'">'+tt66n+' loài ghi thuộc Phụ lục I TT 66/2026</button>';
   document.querySelectorAll(".stat-btn").forEach(function(b){
@@ -583,7 +589,7 @@ var SPECIES = DATA.slice().sort(function(a,b){
       var k=b.dataset.stat;
       if(k==="all"){document.getElementById("clear-btn").click();}
       else if(k==="image"){state.image=(state.image==="has"?"":"has");document.getElementById("f-image").value=state.image;render();}
-      else if(k==="sdvn"){state.sdvn=(state.sdvn==="has"?"":"has");document.getElementById("f-sdvn").value=state.sdvn;render();}
+      else if(k==="sdvn"){state.sdvn=(state.sdvn==="threatened"?"":"threatened");document.getElementById("f-sdvn").value=state.sdvn;render();}
       else if(k==="iucn"){var s=document.getElementById("f-iucn");if(!s.querySelector('option[value="CR-EN"]')){var o=document.createElement("option");o.value="CR-EN";o.textContent="CR/EN — Nguy cấp trở lên";s.appendChild(o);}s.value=(state.iucn==="CR-EN"?"":"CR-EN");state.iucn=s.value;render();}
       else if(k==="tt66"){state.tt66=(state.tt66==="listed"?"":"listed");document.getElementById("f-tt66").value=state.tt66;render();}
       else if(k==="genus"){openFilterSelect("f-genus");return;}
@@ -647,7 +653,8 @@ function matches(sp){
   if(state.sdvn){
     if(state.sdvn==="none"){ if(sdText) return false; }
     else if(state.sdvn==="has"){ if(!sdText) return false; }
-    else if(state.sdvn==="legacy"){ if(sd!=="V"&&sd!=="unknown") return false; }
+    else if(state.sdvn==="threatened"){ if(sd!=="CR"&&sd!=="EN"&&sd!=="VU") return false; }
+    else if(state.sdvn==="legacy"){ if(sd!=="V"&&sd!=="unknown"&&sd!=="not-ranked") return false; }
     else if(sd!==state.sdvn) return false;
   }
   if(state.iucn){ if(state.iucn==="none"){ if(iu) return false; } else if(state.iucn==="CR-EN"){ if(iu!=="CR"&&iu!=="EN") return false; } else if(iu!==state.iucn) return false; }
@@ -705,7 +712,7 @@ function render(){
   if(state.genus) active.push("chi "+state.genus);
   if(state.family) active.push("họ "+state.family);
   if(state.letter) active.push("chữ "+state.letter);
-  if(state.sdvn) active.push("Sách Đỏ VN: "+({has:"có ghi Sách Đỏ VN",legacy:"hạng V 1996/chưa xác định hạng",none:"chưa có ghi Sách Đỏ VN"}[state.sdvn]||state.sdvn));
+  if(state.sdvn) active.push("Sách Đỏ VN: "+({threatened:"hạng CR/EN/VU",has:"mọi ghi nhận Sách Đỏ VN",NT:"NT — Sắp bị đe dọa",legacy:"hạng V 1996/chưa xác định/không xếp hạng",none:"chưa có ghi Sách Đỏ VN"}[state.sdvn]||state.sdvn));
   if(state.iucn) active.push("IUCN: "+(state.iucn==="none"?"chưa có hạng":state.iucn));
   if(state.life) active.push(state.life);
   if(state.image) active.push(state.image==="has" ? "có ảnh" : "chưa có ảnh");
