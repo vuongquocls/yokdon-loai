@@ -281,15 +281,25 @@ footer a,.back-btn{display:inline-flex;align-items:center;min-height:44px;paddin
 </style>
 
 <style id="fix-anh-meo">.card .card-photo-wrap{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:10px}.card .card-photo{width:100%;height:100%;aspect-ratio:4/3;object-fit:contain!important;object-position:center;background:#e7f0e4}.card .card-photo.is-cover{object-fit:cover!important}.detail-photo img,img.hero-img{width:100%;height:auto;aspect-ratio:4/3;max-height:min(70vh,560px);object-fit:contain!important;object-position:center;background:#e7f0e4}.detail-photo img.is-cover,img.hero-img.hero-cover{object-fit:cover!important}img.hero-img.hero-contain{object-fit:contain!important}@media(max-width:640px){.card .card-photo-wrap,.card .card-photo,img.hero-img,.detail-photo img{aspect-ratio:4/3}}</style>
-<style id="yd-brand-lockup">
-.yd-site-header{background:rgba(255,255,255,.97);border-bottom:1px solid #E6ECE1;box-shadow:0 2px 10px rgba(20,50,20,.06)}
-.yd-header-inner{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.yd-lockup{display:inline-flex;align-items:center;gap:12px;padding:4px 2px;text-decoration:none}
-.yd-lockup__emblem{width:52px;height:52px;aspect-ratio:1/1;border-radius:50%;object-fit:contain;box-shadow:0 4px 12px rgba(20,45,22,.16);flex-shrink:0;background:#FFFFFF}
-.yd-lockup__text{display:flex;flex-direction:column;line-height:1.15}
-.yd-lockup__title{font-size:17px;font-weight:700;letter-spacing:.02em;color:#1E6B34}
-.yd-lockup__subtitle{font-size:11.5px;font-weight:600;letter-spacing:.06em;color:#6B7766;margin-top:2px}
-@media(max-width:430px){.yd-header-inner{padding:8px 14px}.yd-lockup{gap:10px}.yd-lockup__emblem{width:44px;height:44px}.yd-lockup__title{font-size:15px}.yd-lockup__subtitle{font-size:10.5px}}
+<style id="yd-hero-emblem">
+header.hero{background:
+  radial-gradient(circle at 8% 36%, rgba(242,183,5,.14) 0%, rgba(15,61,31,0) 34%),
+  radial-gradient(circle at 88% 18%, rgba(95,174,30,.22) 0%, rgba(15,61,31,0) 44%),
+  linear-gradient(142deg,#0F3D1F 0%,#1c4a30 54%,#1E6B34 100%)}
+.hero-brand-row{display:flex;align-items:center;gap:22px}
+.hero-emblem-link{display:inline-flex;flex-shrink:0;border-radius:50%;text-decoration:none;transition:transform .22s ease}
+.hero-emblem-link:hover{transform:scale(1.04)}
+.hero-emblem{display:block;width:88px;height:88px;aspect-ratio:1/1;object-fit:contain;background:transparent;filter:drop-shadow(0 6px 18px rgba(6,24,12,.48)) drop-shadow(0 0 1px rgba(255,252,155,.32))}
+.hero-heading-group{min-width:0}
+.hero .kicker{color:#d8ecd2}
+.hero p.intro{margin-top:8px}
+@media(max-width:600px){
+  .hero-brand-row{gap:14px;align-items:flex-start}
+  .hero-emblem{width:64px;height:64px;margin-top:2px}
+}
+@media(max-width:430px){
+  .hero-emblem{width:56px;height:56px}
+}
 </style>
 </head>
 <body>
@@ -297,24 +307,19 @@ footer a,.back-btn{display:inline-flex;align-items:center;min-height:44px;paddin
 
 
 
-<div class="yd-site-header">
-  <div class="yd-header-inner">
-    <a class="yd-lockup" href="./" aria-label="Vườn quốc gia Yok Đôn — Thực vật Vườn quốc gia Yok Đôn">
-      <img class="yd-lockup__emblem" src="img/logo-yok-don-2025.png" alt="Logo Vườn quốc gia Yok Đôn" width="52" height="52">
-      <div class="yd-lockup__text">
-        <span class="yd-lockup__title">VƯỜN QUỐC GIA YOK ĐÔN</span>
-        <span class="yd-lockup__subtitle">YOK DON NATIONAL PARK</span>
-      </div>
-    </a>
-  </div>
-</div>
-
 <header class="hero">
   <svg class="hero-leaf" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M50 95 C50 60 50 35 50 8 M50 70 C35 62 24 50 20 34 C36 38 46 50 50 70 M50 55 C65 47 76 35 80 19 C64 23 54 35 50 55 M50 84 C38 78 30 69 27 57 C39 60 47 70 50 84 M50 40 C60 34 67 26 70 15 C60 18 53 27 50 40" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/></svg>
   <div class="hero-inner">
-    <p class="kicker">Vườn quốc gia Yok Đôn · Đắk Lắk</p>
-    <h1>Thực vật Vườn quốc gia Yok Đôn</h1>
-    <p class="intro">Tra cứu 1.034 loài thực vật · Số liệu năm 2025</p>
+    <div class="hero-brand-row">
+      <a class="hero-emblem-link" href="./" aria-label="Vườn quốc gia Yok Đôn — Thực vật Vườn quốc gia Yok Đôn">
+        <img class="hero-emblem" src="img/logo-yok-don-2025.png" alt="Logo Vườn quốc gia Yok Đôn" width="88" height="88">
+      </a>
+      <div class="hero-heading-group">
+        <p class="kicker">Vườn quốc gia Yok Đôn · Đắk Lắk</p>
+        <h1>Thực vật Vườn quốc gia Yok Đôn</h1>
+        <p class="intro">Tra cứu 1.034 loài thực vật · Số liệu năm 2025</p>
+      </div>
+    </div>
     <div class="hero-stats" id="hero-stats"></div>
   </div>
 </header>
@@ -411,8 +416,8 @@ footer a,.back-btn{display:inline-flex;align-items:center;min-height:44px;paddin
         <span><b>DD</b> Thiếu dữ liệu</span><span><b>NE</b> Chưa đánh giá</span>
         <span><b>TT 66/2026</b> Ưu tiên bảo vệ · Nhóm IA (Nhóm I) · Nhóm IIA (Nhóm II) · Phụ lục II CITES (I/II/III)</span>
       </div>
-      <div class="legend" style="margin-top:10px;padding-top:10px;" aria-label="Đối chiếu Thông tư 66/2026/TT-BNNMT">
-        <span><b>Đối chiếu Thông tư 66/2026/TT-BNNMT (1.034 loài):</b> <b>70 loài</b> thuộc Phụ lục I (100% Nhóm IIA / Nhóm II — khớp 10/92 mục Thực vật toàn quốc: 60 loài Họ Lan + 10 loài gỗ, tuế, dược liệu; kèm 6 bản ghi Lan <i>sp.</i> chưa tới loài) · <b>10 loài</b> (11 bản ghi) chỉ thuộc CITES Phụ lục II (tổng <b>74 loài thuộc CITES</b>) · <b>954 loài</b> không thuộc danh mục. <a href="https://vuongquocls.github.io/so-tay-thong-tu-bnnmt-2026/#tab-loai-tt66" target="_blank" rel="noopener">Mở Sổ tay Thông tư 66/2026 ↗</a></span>
+      <div class="legend" style="margin-top:10px;padding-top:10px;" aria-label="Thống kê Thông tư số 66/2026/TT-BNNMT">
+        <span><b>Thông tư số 66/2026/TT-BNNMT (1.034 loài):</b> <b>70 loài</b> thuộc Phụ lục I (100% Nhóm IIA / Nhóm II: 60 loài Họ Lan và 10 loài gỗ, tuế, dược liệu) · <b>10 loài</b> chỉ thuộc Phụ lục II CITES (tổng <b>74 loài thuộc CITES</b>) · <b>954 loài</b> không thuộc danh mục. <a href="https://vuongquocls.github.io/so-tay-thong-tu-bnnmt-2026/#tab-loai-tt66" target="_blank" rel="noopener">Mở Sổ tay Thông tư 66/2026 ↗</a></span>
       </div>
       
     </div>
